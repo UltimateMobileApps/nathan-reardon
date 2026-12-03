@@ -101,7 +101,7 @@ export const businessVentures: BusinessVenture[] = [
   {
     name: "Liberty Social",
     role: "Founder",
-    logo: "/companies/liberty-social.png",
+    logo: "/patents/liberty-social.png",
     description: "A social platform designed to support freedom of expression and community connection.",
     url: "https://mylibertysocial.com",
     icon: "building",
