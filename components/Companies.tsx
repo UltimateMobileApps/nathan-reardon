@@ -4,7 +4,16 @@ import { businessVentures } from "@/data/business-ventures";
 import BusinessVentureCard from "@/components/BusinessVentureCard";
 
 export default function Companies() {
-  const featuredVentures = businessVentures.slice(0, 4);
+  const featuredVentureNames = [
+    "Atlas Properties",
+    "Maine News Now",
+    "Choice Auto Sales",
+    "Spin City Laundry",
+  ];
+  const featuredVentures = featuredVentureNames.flatMap((name) => {
+    const venture = businessVentures.find((item) => item.name === name);
+    return venture ? [venture] : [];
+  });
 
   return (
     <section id="companies" className="relative overflow-hidden py-24 theme-shell">
