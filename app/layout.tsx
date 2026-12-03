@@ -15,8 +15,8 @@ const orbitron = Orbitron({
 });
 
 export const metadata: Metadata = {
-  title: "Nathan Reardon | Inventor, Entrepreneur & Innovator | 250 Patents",
-  description: "Discover Nathan Reardon's 250-patent portfolio spanning more than 35 industries and over 50 market segments across technology, healthcare, automotive, energy, security, real estate, and more.",
+  title: "Nathan Reardon | Inventor, Entrepreneur & Innovator | 300+ Patents",
+  description: "Discover Nathan Reardon's portfolio of more than 300 patents spanning over 35 industries and 50 market segments across technology, healthcare, automotive, energy, security, real estate, and more.",
   keywords: "Nathan Reardon, inventor, innovator, patents, entrepreneur, technology, healthcare, automotive, energy, aerospace, defense, consumer products",
   authors: [{ name: "Nathan Reardon" }],
   creator: "Nathan Reardon",
@@ -31,8 +31,8 @@ export const metadata: Metadata = {
     canonical: 'https://nathanreardon.com',
   },
   openGraph: {
-    title: "Nathan Reardon | Inventor, Entrepreneur & Innovator | 250 Patents",
-    description: "Explore Nathan Reardon's 250-patent portfolio spanning more than 35 industries and over 50 market segments.",
+    title: "Nathan Reardon | Inventor, Entrepreneur & Innovator | 300+ Patents",
+    description: "Explore Nathan Reardon's portfolio of more than 300 patents spanning over 35 industries and 50 market segments.",
     url: "https://nathanreardon.com",
     siteName: "Nathan Reardon - Patent Portfolio & Innovations",
     images: [
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nathan Reardon | Inventor & Innovator | 250 Patents",
+    title: "Nathan Reardon | Inventor & Innovator | 300+ Patents",
     description: "Explore breakthrough patents across technology, healthcare, energy, security, and public safety by inventor Nathan Reardon.",
     images: ["/og-image.png"],
     creator: "@nathanreardon",

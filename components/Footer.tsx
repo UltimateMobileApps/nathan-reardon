@@ -23,6 +23,7 @@ export default function Footer() {
 
   const siteLinks = [
     { name: "Home", href: "/" },
+        { name: "Business Ventures", href: "/business-ventures" },
     { name: "Achievements", href: "/achievements" },
     { name: "Patents", href: "/patents" },
     { name: "Gallery", href: "/gallery" },

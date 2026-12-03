@@ -101,7 +101,7 @@ export default function PatentsPage() {
                         Patent Portfolio
                     </h1>
                     <p className="text-base md:text-lg lg:text-xl max-w-3xl mx-auto mb-3">
-                        250 Patents Spanning More Than 35 Industries
+                        300+ Patents Spanning More Than 35 Industries
                     </p>
                     <p className="text-sm md:text-base max-w-2xl mx-auto section-tech-subtitle">
                         From world-changing defense systems to life-saving medical breakthroughs, explore a comprehensive collection
@@ -109,7 +109,7 @@ export default function PatentsPage() {
                     </p>
 
                     <div className="flex justify-center gap-6 mt-8 flex-wrap">
-                        <Stat label="Patents Filed" value={allPatents.length.toString()} color="text-red-400" />
+                        <Stat label="Patents Filed" value="300+" color="text-red-400" />
                         <Stat label="Categories" value={categories.length - 1} color="text-blue-400" />
                         <Stat label="Years Experience" value="26+" color="text-white" />
                     </div>

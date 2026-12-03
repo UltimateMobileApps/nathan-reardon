@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState, useEffect, useRef } from "react";
 import { Menu, X } from "lucide-react";
 
-const navItems = ["Home", "Patents", "Achievements", "Gallery", "Books", "Merchandise", "Contact"];
+const navItems = ["Home", "Business Ventures", "Patents", "Achievements", "Gallery", "Books", "Merchandise", "Contact"];
 
 export default function Header() {
     const [scrolled, setScrolled] = useState(false);
@@ -13,8 +13,11 @@ export default function Header() {
     const menuRef = useRef<HTMLDivElement>(null);
     const pathname = usePathname();
 
-    const hrefForItem = (item: string) =>
-        `/${item.toLowerCase() === "home" ? "" : item.toLowerCase()}`;
+    const hrefForItem = (item: string) => {
+        if (item === "Home") return "/";
+        if (item === "Business Ventures") return "/business-ventures";
+        return `/${item.toLowerCase()}`;
+    };
 
     useEffect(() => {
         const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -61,7 +64,7 @@ export default function Header() {
                     <nav className="flex items-center justify-between gap-4 px-4 py-4 sm:px-6 md:px-10">
                         <div className="hidden w-14 md:block" />
 
-                        <ul className="mx-auto hidden items-center justify-center gap-5 md:flex lg:gap-9">
+                        <ul className="mx-auto hidden items-center justify-center gap-3 md:flex md:gap-4 lg:gap-9">
                             {navItems.map((item) => {
                                 const href = hrefForItem(item);
                                 const isActive = pathname === href;

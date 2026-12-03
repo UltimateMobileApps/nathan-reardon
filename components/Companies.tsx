@@ -1,112 +1,46 @@
-"use client";
-
-import Image from "next/image";
-import { ExternalLink, Building2, Newspaper } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { businessVentures } from "@/data/business-ventures";
+import BusinessVentureCard from "@/components/BusinessVentureCard";
 
 export default function Companies() {
-    const companies = [
-    {
-      name: "Atlas Properties",
-      role: "Founder",
-      logo: "/companies/atlas-properties.png",
-      description: "A property management and real estate investment firm focused on strategic development and high-quality holdings.",
-      url: "https://atlasproperties.net",
-      icon: Building2,
-      color: "from-[#5aa9ff]/18 to-[#cfe2ff]/14",
-      borderColor: "border-[#5aa9ff]/30"
-    },
-    {
-      name: "Maine News Now",
-      role: "Founder",
-      logo: "/companies/maine-news-now.png",
-      description: "Delivering timely, accurate, and impactful news from across the state of Maine, keeping the community informed and engaged.",
-      url: "https://www.mainenewsnow.com",
-      icon: Newspaper,
-      color: "from-[#c23652]/18 to-[#5aa9ff]/16",
-      borderColor: "border-[#c23652]/30"
-    }
-  ];
+  const featuredVentures = businessVentures.slice(0, 4);
 
   return (
-    <section id="companies" className="relative py-24 theme-shell overflow-hidden">
-      {/* Background Decorative Elements */}
+    <section id="companies" className="relative overflow-hidden py-24 theme-shell">
       <div className="absolute inset-0 opacity-5">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#2f88ff] rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2"></div>
-        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#c23652] rounded-full blur-[120px] translate-y-1/2 -translate-x-1/2"></div>
+        <div className="absolute right-0 top-0 h-[500px] w-[500px] -translate-y-1/2 translate-x-1/2 rounded-full bg-[#2f88ff] blur-[120px]" />
+        <div className="absolute bottom-0 left-0 h-[500px] w-[500px] -translate-x-1/2 translate-y-1/2 rounded-full bg-[#c23652] blur-[120px]" />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold theme-title mb-4">
+      <div className="relative z-10 mx-auto max-w-7xl px-6">
+        <div className="mb-16 text-center">
+          <h2 className="theme-title mb-4 text-4xl font-bold md:text-5xl">
             Business Ventures
           </h2>
-          <p className="text-xl text-[#a6b5cc] max-w-2xl mx-auto">
-            Establishing and growing companies that drive value and serve communities.
+          <p className="mx-auto max-w-2xl text-xl text-[#a6b5cc]">
+            Building companies that serve communities across Maine and beyond.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-          {companies.map((company, index) => {
-            const Icon = company.icon;
-            return (
-              <div
-                key={index}
-                className="group relative theme-panel backdrop-blur-xl rounded-3xl p-8 transition-all duration-500 hover:border-[#7cb8ff]/50 hover:shadow-2xl hover:shadow-[#2f88ff]/10"
-              >
-                {/* Accent Background */}
-                <div className={`absolute inset-0 bg-gradient-to-br ${company.color} opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-3xl`}></div>
-                
-                <div className="relative z-10 flex flex-col items-center text-center h-full">
-                  {/* Logo Container */}
-                  <div className="relative w-full h-32 mb-8 flex items-center justify-center p-4 bg-white/5 rounded-2xl border border-white/10 group-hover:border-[#dce9ff]/20 transition-colors">
-                    <div className="relative w-full h-full">
-                      <Image
-                        src={company.logo}
-                        alt={`${company.name} Logo`}
-                        fill
-                        className="object-contain filter group-hover:brightness-110 transition-all duration-500"
-                        priority
-                      />
-                    </div>
-                  </div>
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 md:grid-cols-2">
+          {featuredVentures.map((venture) => (
+            <BusinessVentureCard key={venture.name} venture={venture} />
+          ))}
+        </div>
 
-                  {/* Icon & Title */}
-                  <div className="flex items-center gap-3 mb-2">
-                    <Icon className="w-5 h-5 text-[#8ec7ff]" />
-                    <span className="text-[#8ec7ff] font-bold tracking-wider uppercase text-xs">
-                      {company.role}
-                    </span>
-                  </div>
-                  
-                  <h3 className="text-2xl font-bold text-white mb-4 group-hover:text-[#dce9ff] transition-colors">
-                    {company.name}
-                  </h3>
-                  
-                  <p className="text-[#a6b5cc] leading-relaxed mb-8 flex-grow">
-                    {company.description}
-                  </p>
-
-                  {/* Visit Button */}
-                  <a
-                    href={company.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hero-cta-nav home-cta home-cta-wide"
-                  >
-                    <span className="hero-cta-nav-inner">
-                      <span className="hero-cta-nav-label">Visit Website</span>
-                      <span className="home-cta-icon-badge">
-                        <ExternalLink className="w-3.5 h-3.5" />
-                      </span>
-                    </span>
-                  </a>
-                </div>
-
-                {/* Corner Decoration */}
-                <div className={`absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl ${company.color} opacity-10 rounded-tr-3xl rounded-bl-full`}></div>
-              </div>
-            );
-          })}
+        <div className="mt-12 flex justify-center">
+          <Link
+            href="/business-ventures"
+            className="hero-cta-nav home-cta home-cta-wide"
+          >
+            <span className="hero-cta-nav-inner">
+              <span className="hero-cta-nav-label">Explore All {businessVentures.length} Ventures</span>
+              <span className="home-cta-icon-badge">
+                <ArrowRight className="h-4 w-4" />
+              </span>
+            </span>
+          </Link>
         </div>
       </div>
     </section>
